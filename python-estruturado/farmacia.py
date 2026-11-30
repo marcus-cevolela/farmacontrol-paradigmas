@@ -38,6 +38,54 @@ def exibir_medicamento(medicamento):
     if medicamento["quantidade"] < cat["quantidade_minima"]:
         print(" ⚠ ATENÇÃO: Estoque abaixo do mínimo!")
 
+# cadastra um novo medicamento no estoque
+def cadastrar():
+    # verifica se o código já existe
+    codigo = int(input("Digite o código do medicamento: "))
+    if buscar_por_codigo(codigo) is not None:
+        print("Código já cadastrado.")
+        return
+
+    # verifica se o nome é válido
+    nome = input("Digite o nome do medicamento: ").strip()
+    if nome.strip() == "":
+        print("Nome inválido.")
+        return
+
+    # verifica se a categoria é válida
+    print("Categorias:")
+    for categoria in CATEGORIAS:
+        print(f"{categoria['codigo']} - {categoria['nome']}")
+    
+    categoria_codigo = int(input("Digite o código da categoria: "))
+    if buscar_categoria(categoria_codigo) is None:
+        print("Categoria inválida.")
+        return
+
+    # verifica se o preço é válido
+    preco = float(input("Digite o preço do medicamento: "))
+    if preco <= 0.0:
+        print("Preço inválido.")
+        return
+
+    # verifica se a quantidade é válida
+    quantidade = int(input("Digite a quantidade em estoque: "))
+    if quantidade < 0:
+        print("Quantidade inválida.")
+        return
+
+    # cria o dicionário do novo medicamento e adiciona ao estoque
+    novo_medicamento = {
+        "codigo": codigo,
+        "nome": nome,
+        "categoria": categoria_codigo,
+        "preco": preco,
+        "quantidade": quantidade
+    }
+
+    estoque.append(novo_medicamento)
+    print(f"Medicamento {nome} cadastrado com sucesso.")
+
 # lista o estoque
 def listar():
     # verifica se o estoque está vazio
@@ -97,7 +145,7 @@ while opcao != 0:
 
     match opcao:
         case 1:
-            print("Cadastrar medicamento")
+            cadastrar()
         case 2:
             listar()
         case 3:
