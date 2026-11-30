@@ -1,11 +1,11 @@
 # paradigma estruturado
 import os
 
-# define cada categoria e seu estoque minimo
+# define cada categoria, seu estoque min e o que precisa na venda
 CATEGORIAS = [
-    {"codigo": 1, "nome": "Venda livre", "quantidade_minima": 10},
-    {"codigo": 2, "nome": "Antibiótico", "quantidade_minima": 5},
-    {"codigo": 3, "nome": "Controlado", "quantidade_minima": 3},
+    {"codigo": 1, "nome": "Venda livre", "quantidade_minima": 10, "exige_receita": False, "exige_cpf": False},
+    {"codigo": 2, "nome": "Antibiótico", "quantidade_minima": 5, "exige_receita": True, "exige_cpf": False},
+    {"codigo": 3, "nome": "Controlado", "quantidade_minima": 3, "exige_receita": True, "exige_cpf": True},
 ]
 
 # define o estoque inicial de medicamentos
@@ -29,7 +29,7 @@ def buscar_por_codigo(codigo):
             return medicamento
     return None
 
-# mostra os dados de um medicametno e o alerta de estoque se tiver abaixo do min
+# mostra os dados de um medicamento e o alerta de estoque se tiver abaixo do min
 def exibir_medicamento(medicamento):
     cat = buscar_categoria(medicamento["categoria"])
     
@@ -48,7 +48,7 @@ def cadastrar():
 
     # verifica se o nome é válido
     nome = input("Digite o nome do medicamento: ").strip()
-    if nome.strip() == "":
+    if nome == "":
         print("Nome inválido.")
         return
 
