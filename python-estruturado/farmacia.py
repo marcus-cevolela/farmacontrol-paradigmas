@@ -22,6 +22,22 @@ def buscar_categoria(codigo):
             return categoria
     return None
 
+# busca o medicamento pelo codigo e retorna o dicionario dele
+def buscar_por_codigo(codigo):
+    for medicamento in estoque:
+        if medicamento["codigo"] == codigo:
+            return medicamento
+    return None
+
+# mostra os dados de um medicametno e o alerta de estoque se tiver abaixo do min
+def exibir_medicamento(medicamento):
+    cat = buscar_categoria(medicamento["categoria"])
+    
+    print(f"Código: {medicamento['codigo']} | Nome: {medicamento['nome']} | Categoria: {cat['nome']} | Preço: R$ {medicamento['preco']:.2f} | Quantidade: {medicamento['quantidade']}")
+    
+    if medicamento["quantidade"] < cat["quantidade_minima"]:
+        print(" ⚠ ATENÇÃO: Estoque abaixo do mínimo!")
+
 # lista o estoque
 def listar():
     # verifica se o estoque está vazio
@@ -31,12 +47,17 @@ def listar():
 
     # percorre cada item do estoque 
     for medicamento in estoque:
-        cat = buscar_categoria(medicamento["categoria"])
+        exibir_medicamento(medicamento)
 
-        print(f"Código: {medicamento['codigo']} | Nome: {medicamento['nome']} | Categoria: {cat['nome']} | Preço: R$ {medicamento['preco']:.2f} | Quantidade: {medicamento['quantidade']}")
+# busca um medicamento pelo código e exibe seus dados
+def buscar():
+    codigo = int(input("Digite o código do medicamento: "))
+    medicamento = buscar_por_codigo(codigo)
 
-        if medicamento["quantidade"] < cat["quantidade_minima"]:
-            print(" ⚠ ATENÇÃO: Estoque abaixo do mínimo!")
+    if medicamento is None:
+        print("Medicamento não encontrado.")
+    else:
+        exibir_medicamento(medicamento)
 
 # PROGRAMA PRINCIPAL
 opcao = -1
@@ -62,7 +83,7 @@ while opcao != 0:
         case 2:
             listar()
         case 3:
-            print("Buscar medicamento")
+            buscar()
         case 4:
             print("Vender medicamento")
         case 5:
