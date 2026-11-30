@@ -59,6 +59,24 @@ def buscar():
     else:
         exibir_medicamento(medicamento)
 
+# repõe unidades no estoque de um medicamento escolhido pelo código
+def repor():
+    codigo = int(input("Digite o código do medicamento: "))
+    medicamento = buscar_por_codigo(codigo)
+
+    if medicamento is None:
+        print("Medicamento não encontrado.")
+        return
+
+    quantidade = int(input("Digite a quantidade a repor: "))
+
+    if quantidade <= 0:
+        print("Quantidade inválida.")
+        return
+    
+    medicamento["quantidade"] += quantidade
+    print(f"Repostas {quantidade} unidades de {medicamento['nome']}. Estoque atual: {medicamento['quantidade']}")
+
 # PROGRAMA PRINCIPAL
 opcao = -1
 
@@ -87,7 +105,7 @@ while opcao != 0:
         case 4:
             print("Vender medicamento")
         case 5:
-            print("Repor medicamento")
+            repor()
         case 0:
             print("Sair")
         case _:
