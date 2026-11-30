@@ -37,3 +37,39 @@ def listar():
 
         if medicamento["quantidade"] < cat["quantidade_minima"]:
             print(" ⚠ ATENÇÃO: Estoque abaixo do mínimo!")
+
+# PROGRAMA PRINCIPAL
+opcao = -1
+
+while opcao != 0:
+    os.system("cls")
+
+    print("""
+=-=-= FarmaControl =-=-=
+[1] Cadastrar
+[2] Listar
+[3] Buscar
+[4] Vender
+[5] Repor
+[0] Sair
+        """)
+
+    opcao = int(input("Escolha uma opção: "))
+
+    match opcao:
+        case 1:
+            print("Cadastrar medicamento")
+        case 2:
+            listar()
+        case 3:
+            print("Buscar medicamento")
+        case 4:
+            print("Vender medicamento")
+        case 5:
+            print("Repor medicamento")
+        case 0:
+            print("Sair")
+        case _:
+            print("Opção inválida")
+
+    input("\nPressione ENTER para continuar...")
