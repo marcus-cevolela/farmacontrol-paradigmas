@@ -1,4 +1,5 @@
-# paradigma estruturado
+# FarmaControl - Sistema de Estoque para Farmácia
+# Paradigma Estruturado (Python)
 import os
 
 # define cada categoria, seu estoque min e o que precisa na venda
@@ -47,6 +48,13 @@ def buscar_categoria(codigo):
 def buscar_por_codigo(codigo):
     for medicamento in estoque:
         if medicamento["codigo"] == codigo:
+            return medicamento
+    return None
+
+# busca o medicamento pelo nome (ignorando maiúsculas/minúsculas e espaços nas pontas) e retorna o dicionario dele
+def buscar_por_nome(nome):
+    for medicamento in estoque:
+        if medicamento["nome"].strip().lower() == nome.strip().lower():
             return medicamento
     return None
 
@@ -144,8 +152,13 @@ def pedir_cpf(categoria):
 # FUNCOES DO MENU
 # cadastra um novo medicamento no estoque
 def cadastrar():
-    # verifica se o código já existe
+    # verifica se o código é positivo
     codigo = ler_inteiro("Digite o código do medicamento: ")
+    if codigo <= 0:
+        print("Código inválido.")
+        return
+
+    # verifica se o código já existe
     if buscar_por_codigo(codigo) is not None:
         print("Código já cadastrado.")
         return
@@ -166,9 +179,9 @@ def cadastrar():
         print("Categoria inválida.")
         return
 
-    # verifica se o preço é válido
+    # verifica se o preço é maior que zero (escrito assim para recusar também o "nan")
     preco = ler_decimal("Digite o preço do medicamento: ")
-    if preco <= 0.0:
+    if not preco > 0:
         print("Preço inválido.")
         return
 
@@ -201,11 +214,26 @@ def listar():
     for medicamento in estoque:
         exibir_medicamento(medicamento)
 
-# busca um medicamento pelo código e exibe seus dados
+# mostra o submenu de busca e procura um medicamento pelo código ou pelo nome
 def buscar():
-    codigo = ler_inteiro("Digite o código do medicamento: ")
-    medicamento = buscar_por_codigo(codigo)
+    print("1 - Buscar por código | 2 - Buscar por nome | 0 - Voltar ao menu anterior")
+    tipo = ler_inteiro("Opção: ")
 
+    # escolhe o tipo de busca conforme a opção
+    match tipo:
+        case 0:
+            return
+        case 1:
+            codigo = ler_inteiro("Digite o código do medicamento: ")
+            medicamento = buscar_por_codigo(codigo)
+        case 2:
+            nome = input("Digite o nome do medicamento: ")
+            medicamento = buscar_por_nome(nome)
+        case _:
+            print("Opção inválida.")
+            return
+
+    # mostra o resultado da busca
     if medicamento is None:
         print("Medicamento não encontrado.")
     else:
@@ -298,8 +326,10 @@ while opcao != 0:
         case 5:
             repor()
         case 0:
-            print("Sair")
+            print("Saindo...")
         case _:
             print("Opção inválida")
 
-    input("\nPressione ENTER para continuar...")
+    # pausa antes de voltar ao menu, exceto ao sair
+    if opcao != 0:
+        input("\nPressione ENTER para continuar...")
