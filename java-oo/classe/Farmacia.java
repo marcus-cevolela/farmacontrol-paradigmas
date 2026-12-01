@@ -62,36 +62,54 @@ public class Farmacia {
 
     /**
      * Le os dados de um novo medicamento e o inclui no estoque.
+     * Cada campo e validado logo depois de ser lido; no primeiro dado
+     * invalido o cadastro e cancelado e volta ao menu.
      * @param entrada leitor de teclado compartilhado pelo menu principal
      */
-    // Lê, valida e cadastra um medicamento.
+    // Lê, valida campo a campo e cadastra um medicamento.
     public void cadastrar(Scanner entrada) {
-        // Guarda o identificador do medicamento.
-        int codigo = lerInteiro(entrada, "Codigo: ");
+        // Lê o código e verifica se já existe ou se não é positivo.
+        int codigo = lerInteiro(entrada, "Digite o codigo do medicamento: ");
         // Verifica uma condição antes de executar o bloco seguinte.
         if (buscar(codigo) != null) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("Ja existe medicamento com esse codigo.");
+            System.out.println("Codigo ja cadastrado.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.
         }
-        // Exibe uma mensagem ou resultado no console.
-        System.out.print("Nome: ");
+        // Verifica uma condição antes de executar o bloco seguinte.
+        if (codigo <= 0) {
+            // Exibe uma mensagem ou resultado no console.
+            System.out.println("Codigo invalido.");
+            // Encerra este método sem devolver um valor.
+            return;
+        // Fecha o bloco de código atual.
+        }
+
+        // Lê o nome e verifica se foi informado.
+        System.out.print("Digite o nome do medicamento: ");
         // Lê a próxima linha digitada no teclado.
         String nome = entrada.nextLine().trim();
-        // Exibe uma mensagem ou resultado no console.
-        System.out.println("Categoria: 1 - Venda livre | 2 - Antibiotico | 3 - Controlado | 0 - Voltar ao menu anterior");
-        // Guarda a categoria escolhida para o cadastro.
-        int categoria = lerInteiro(entrada, "Escolha a categoria: ");
         // Verifica uma condição antes de executar o bloco seguinte.
-        if (categoria == 0) {
+        if (nome.isEmpty()) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("Cadastro cancelado. Voltando ao menu anterior.");
+            System.out.println("Nome invalido.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.
         }
+
+        // Mostra as categorias e verifica se a escolhida existe.
+        System.out.println("Categorias:");
+        // Exibe uma mensagem ou resultado no console.
+        System.out.println("1 - Venda livre");
+        // Exibe uma mensagem ou resultado no console.
+        System.out.println("2 - Antibiotico");
+        // Exibe uma mensagem ou resultado no console.
+        System.out.println("3 - Controlado");
+        // Guarda a categoria escolhida para o cadastro.
+        int categoria = lerInteiro(entrada, "Digite o codigo da categoria: ");
         // Verifica uma condição antes de executar o bloco seguinte.
         if (categoria < 1 || categoria > 3) {
             // Exibe uma mensagem ou resultado no console.
@@ -100,14 +118,24 @@ public class Farmacia {
             return;
         // Fecha o bloco de código atual.
         }
-        // Guarda o preço unitário.
-        double preco = lerDouble(entrada, "Preco: R$ ");
-        // Guarda a quantidade disponível no estoque.
-        int quantidade = lerInteiro(entrada, "Quantidade inicial: ");
+
+        // Lê o preço e verifica se é maior que zero.
+        double preco = lerDouble(entrada, "Digite o preco do medicamento: ");
         // Verifica uma condição antes de executar o bloco seguinte.
-        if (codigo <= 0 || nome.isBlank() || !Double.isFinite(preco) || preco <= 0 || quantidade < 0) {
+        if (!Double.isFinite(preco) || preco <= 0) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("Dados invalidos. Codigo deve ser positivo; nome obrigatorio; preco deve ser maior que zero; quantidade nao pode ser negativa.");
+            System.out.println("Preco invalido.");
+            // Encerra este método sem devolver um valor.
+            return;
+        // Fecha o bloco de código atual.
+        }
+
+        // Lê a quantidade e verifica se não é negativa.
+        int quantidade = lerInteiro(entrada, "Digite a quantidade em estoque: ");
+        // Verifica uma condição antes de executar o bloco seguinte.
+        if (quantidade < 0) {
+            // Exibe uma mensagem ou resultado no console.
+            System.out.println("Quantidade invalida.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.
@@ -125,7 +153,7 @@ public class Farmacia {
         // Insere o objeto de medicamento na lista de estoque.
         estoque.add(medicamento);
         // Exibe uma mensagem ou resultado no console.
-        System.out.println("Medicamento cadastrado com sucesso.");
+        System.out.println("Medicamento " + nome + " cadastrado com sucesso.");
     // Fecha o bloco de código atual.
     }
 
@@ -192,7 +220,7 @@ public class Farmacia {
     // Valida e registra a venda, aplicando a regra de receita da categoria.
     public void vender(Scanner entrada) {
         // Guarda o identificador do medicamento.
-        int codigo = lerInteiro(entrada, "Codigo do medicamento: ");
+        int codigo = lerInteiro(entrada, "Digite o codigo do medicamento: ");
         // Guarda o medicamento criado ou localizado.
         Medicamento medicamento = buscar(codigo);
         // Verifica uma condição antes de executar o bloco seguinte.
@@ -204,11 +232,11 @@ public class Farmacia {
         // Fecha o bloco de código atual.
         }
         // Guarda a quantidade de unidades para venda ou reposição.
-        int unidades = lerInteiro(entrada, "Quantidade para venda: ");
+        int unidades = lerInteiro(entrada, "Digite a quantidade a vender: ");
         // Verifica uma condição antes de executar o bloco seguinte.
         if (unidades <= 0) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("A quantidade deve ser maior que zero.");
+            System.out.println("Quantidade invalida.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.
@@ -216,7 +244,7 @@ public class Farmacia {
         // Verifica uma condição antes de executar o bloco seguinte.
         if (unidades > medicamento.getQuantidade()) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("Estoque insuficiente.");
+            System.out.println("Quantidade insuficiente em estoque.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.
@@ -228,7 +256,9 @@ public class Farmacia {
         // Registra a saída das unidades vendidas no estoque.
         medicamento.baixarEstoque(unidades);
         // Exibe uma mensagem ou resultado no console.
-        System.out.printf("Venda liberada. Total: R$ %.2f%n", medicamento.getPreco() * unidades);
+        System.out.printf("Venda realizada. Total: R$ %.2f. Estoque atual: %d%n",
+                // Continua a lista de argumentos enviados à chamada iniciada na linha anterior.
+                medicamento.getPreco() * unidades, medicamento.getQuantidade());
     // Fecha o bloco de código atual.
     }
 
@@ -239,7 +269,7 @@ public class Farmacia {
     // Localiza o medicamento e aumenta seu estoque.
     public void repor(Scanner entrada) {
         // Guarda o identificador do medicamento.
-        int codigo = lerInteiro(entrada, "Codigo do medicamento: ");
+        int codigo = lerInteiro(entrada, "Digite o codigo do medicamento: ");
         // Guarda o medicamento criado ou localizado.
         Medicamento medicamento = buscar(codigo);
         // Verifica uma condição antes de executar o bloco seguinte.
@@ -251,17 +281,19 @@ public class Farmacia {
         // Fecha o bloco de código atual.
         }
         // Guarda a quantidade de unidades para venda ou reposição.
-        int unidades = lerInteiro(entrada, "Quantidade para repor: ");
+        int unidades = lerInteiro(entrada, "Digite a quantidade a repor: ");
         // Verifica uma condição antes de executar o bloco seguinte.
         if (!medicamento.reporEstoque(unidades)) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("A quantidade para reposicao deve ser maior que zero.");
+            System.out.println("Quantidade invalida.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.
         }
         // Exibe uma mensagem ou resultado no console.
-        System.out.println("Estoque atualizado.");
+        System.out.printf("Repostas %d unidades de %s. Estoque atual: %d%n",
+                // Continua a lista de argumentos enviados à chamada iniciada na linha anterior.
+                unidades, medicamento.getNome(), medicamento.getQuantidade());
     // Fecha o bloco de código atual.
     }
 
@@ -281,7 +313,7 @@ public class Farmacia {
             // Inicia um trecho cuja possível exceção será tratada abaixo.
             try { return Integer.parseInt(entrada.nextLine().trim()); }
             // Captura o erro indicado e permite tratá-lo sem encerrar o programa.
-            catch (NumberFormatException erro) { System.out.println("Digite um numero inteiro valido."); }
+            catch (NumberFormatException erro) { System.out.println("Valor invalido. Digite um numero inteiro."); }
         // Fecha o bloco de código atual.
         }
     // Fecha o bloco de código atual.
@@ -302,7 +334,7 @@ public class Farmacia {
             // Inicia um trecho cuja possível exceção será tratada abaixo.
             try { return Double.parseDouble(entrada.nextLine().trim().replace(',', '.')); }
             // Captura o erro indicado e permite tratá-lo sem encerrar o programa.
-            catch (NumberFormatException erro) { System.out.println("Digite um preco valido."); }
+            catch (NumberFormatException erro) { System.out.println("Valor invalido. Digite um numero (ex: 15.50)."); }
         // Fecha o bloco de código atual.
         }
     // Fecha o bloco de código atual.

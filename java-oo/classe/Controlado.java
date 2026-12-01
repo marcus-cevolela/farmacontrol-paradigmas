@@ -37,10 +37,12 @@ public class Controlado extends Medicamento {
     @Override
     // Aplica a regra de receita própria da categoria.
     public boolean validarVenda(Scanner entrada) {
-        // Lê o CRM primeiro, com o método herdado de Medicamento.
-        String crm = lerCampo(entrada, "CRM do medico (somente numeros, ex: 123456 ou 52624926): ");
+        // Exibe uma mensagem ou resultado no console.
+        System.out.println(" ATENCAO: Este medicamento exige receita medica.");
+        // Cria a receita uma única vez, com o CRM lido pelo método herdado de Medicamento.
+        Receita receita = new Receita(lerCampo(entrada, "Digite o CRM do medico (somente numeros, ex: 123456 ou 52624926): "));
         // Verifica o CRM antes de pedir o CPF; se for inválido, o CPF nem é solicitado.
-        if (!new Receita(crm, "").crmValido()) {
+        if (!receita.crmValido()) {
             // Exibe uma mensagem ou resultado no console.
             System.out.println("CRM invalido.");
             // Exibe uma mensagem ou resultado no console.
@@ -49,8 +51,10 @@ public class Controlado extends Medicamento {
             return false;
         // Fecha o bloco de código atual.
         }
-        // Com o CRM válido, lê o CPF e monta a receita completa.
-        Receita receita = new Receita(crm, lerCampo(entrada, "CPF do paciente (somente numeros): "));
+        // Exibe uma mensagem ou resultado no console.
+        System.out.println(" ATENCAO: Este medicamento exige CPF do paciente.");
+        // Com o CRM válido, lê o CPF e o registra na mesma receita.
+        receita.informarCpf(lerCampo(entrada, "Digite o CPF do paciente (somente numeros): "));
         // Verifica o formato e os dígitos verificadores do CPF.
         if (!receita.cpfValido()) {
             // Exibe uma mensagem ou resultado no console.

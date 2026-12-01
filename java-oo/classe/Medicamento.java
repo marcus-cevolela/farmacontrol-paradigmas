@@ -116,20 +116,19 @@ public abstract class Medicamento {
     // Fecha o bloco de código atual.
     }
 
-    // Mostra os dados do medicamento e alerta sobre estoque baixo.
+    // Mostra os dados do medicamento e, na linha de baixo, o alerta de estoque baixo.
     public void exibir() {
         // Exibe uma mensagem ou resultado no console.
-        System.out.printf("Codigo: %d | Nome: %s | Categoria: %s | Preco: R$ %.2f | Estoque: %d",
+        System.out.printf("Codigo: %d | Nome: %s | Categoria: %s | Preco: R$ %.2f | Quantidade: %d%n",
                 // Continua a lista de argumentos enviados à chamada iniciada na linha anterior.
                 codigo, nome, getCategoria(), preco, quantidade);
+        // POLIMORFISMO: getEstoqueMinimo() devolve o limite da categoria concreta.
         // Verifica uma condição antes de executar o bloco seguinte.
         if (quantidade < getEstoqueMinimo()) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.printf(" | ATENCAO: estoque baixo (minimo %d)", getEstoqueMinimo());
+            System.out.println(" ATENCAO: Estoque abaixo do minimo!");
         // Fecha o bloco de código atual.
         }
-        // Exibe uma mensagem ou resultado no console.
-        System.out.println();
     // Fecha o bloco de código atual.
     }
 // Fecha o bloco de código atual.

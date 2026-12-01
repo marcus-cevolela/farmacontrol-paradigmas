@@ -23,6 +23,8 @@ public class App {
         int opcao;
         // Inicia um bloco que será executado ao menos uma vez.
         do {
+            // Limpa o terminal antes de redesenhar o menu.
+            limparTela();
             // Chama o método que mostra as opções do programa.
             exibirMenu();
             // Guarda a opção selecionada no menu.
@@ -32,10 +34,15 @@ public class App {
                 case 1 -> farmacia.cadastrar(entrada);
                 case 2 -> farmacia.listar();
                 case 3 -> farmacia.buscar(entrada);
-                case 4 -> farmacia.vender(entrada);
+                // Mostra o estoque antes da venda para o usuário escolher o código.
+                case 4 -> {
+                    System.out.println("Escolha o medicamento a vender:");
+                    farmacia.listar();
+                    farmacia.vender(entrada);
+                }
                 case 5 -> farmacia.repor(entrada);
-                case 0 -> System.out.println("Obrigado por utilizar, programa encerrado.");
-                default -> System.out.println("Opcao invalida.");
+                case 0 -> System.out.println("Saindo...");
+                default -> System.out.println("Opcao invalida");
             }
             // Verifica uma condição antes de executar o bloco seguinte.
             if (opcao != 0) {
@@ -47,15 +54,32 @@ public class App {
         entrada.close();
     }
 
+    // Limpa a tela no Windows; em outros sistemas o comando falha e o erro é ignorado.
+    private static void limparTela() {
+        // Inicia um trecho cuja possível exceção será tratada abaixo.
+        try {
+            // Executa o "cls" do cmd usando o mesmo terminal do programa.
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        // Sem cmd disponível (fora do Windows), apenas segue sem limpar a tela.
+        } catch (java.io.IOException erro) {
+            // Nada a fazer: o menu é exibido mesmo sem limpar a tela.
+        // Se a espera for interrompida, restaura o sinal de interrupção da thread.
+        } catch (InterruptedException erro) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
     // Mostra no console as opções disponíveis.
     private static void exibirMenu() {
-        System.out.println("\n=== SISTEMA DE ESTOQUE DA FARMACIA ===");
-        System.out.println("1 - Cadastrar medicamento");
-        System.out.println("2 - Listar medicamentos");
-        System.out.println("3 - Buscar medicamento");
-        System.out.println("4 - Vender medicamento");
-        System.out.println("5 - Repor estoque");
-        System.out.println("0 - Sair");
+        System.out.println();
+        System.out.println("=-=-= FarmaControl =-=-=");
+        System.out.println("[1] Cadastrar");
+        System.out.println("[2] Listar");
+        System.out.println("[3] Buscar");
+        System.out.println("[4] Vender");
+        System.out.println("[5] Repor");
+        System.out.println("[0] Sair");
+        System.out.println();
     }
     /**
      * Le um numero inteiro, repetindo a pergunta ate receber um valor valido.
@@ -71,7 +95,7 @@ public class App {
             try {
                 return Integer.parseInt(entrada.nextLine().trim());
             } catch (NumberFormatException erro) {
-                System.out.println("Digite um numero inteiro valido.");
+                System.out.println("Valor invalido. Digite um numero inteiro.");
             }
         }
     }

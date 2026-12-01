@@ -26,7 +26,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\executar.ps1
 
 O script usa um JDK do sistema quando existe; caso contrario, localiza o JDK que vem com a extensao Java do VS Code. A compilacao gera os arquivos em `out/`.
 
-No menu principal, escolha `0` para sair. Nos submenus de busca e categoria, escolha `0` para voltar ao menu anterior. O estoque inicia com Dipirona (codigo 1, R$ 5,00, 20 unidades), Amoxicilina (codigo 2, R$ 25,00, 10 unidades) e Clonazepam (codigo 3, R$ 15,00, 2 unidades).
+No menu principal, escolha `0` para sair. No submenu de busca, escolha `0` para voltar ao menu anterior. No cadastro, cada campo e validado logo depois de ser digitado; se algum for invalido, o cadastro e cancelado e o programa volta ao menu. O estoque inicia com Dipirona (codigo 1, R$ 5,00, 20 unidades), Amoxicilina (codigo 2, R$ 25,00, 10 unidades) e Clonazepam (codigo 3, R$ 15,00, 2 unidades).
 
 ## Regras implementadas
 

@@ -7,18 +7,27 @@ package classe;
 public class Receita {
     // Guarda o registro profissional do médico. final impede que o valor seja substituído.
     private final String crm;
-    // Guarda o CPF do paciente. final impede que o valor seja substituído.
-    private final String cpfPaciente;
+    // Guarda o CPF do paciente. Começa vazio e só é preenchido quando a categoria exige CPF.
+    private String cpfPaciente = "";
 
     /**
-     * Guarda os dados informados para a receita da venda.
+     * Cria a receita com o CRM do medico. O CPF do paciente e informado
+     * depois, com informarCpf(), apenas pelas categorias que o exigem.
      * @param crm registro profissional do medico, somente numeros
-     * @param cpfPaciente CPF do paciente, somente numeros; pode ficar vazio para antibioticos
      */
     // Declara o construtor que recebe e prepara os dados da receita.
-    public Receita(String crm, String cpfPaciente) {
+    public Receita(String crm) {
         // Armazena o valor recebido no atributo deste objeto.
         this.crm = crm == null ? "" : crm.trim();
+    // Fecha o bloco de código atual.
+    }
+
+    /**
+     * Registra o CPF do paciente na receita.
+     * @param cpfPaciente CPF do paciente, somente numeros
+     */
+    // ENCAPSULAMENTO: o CPF só entra na receita por este método.
+    public void informarCpf(String cpfPaciente) {
         // Armazena o valor recebido no atributo deste objeto.
         this.cpfPaciente = cpfPaciente == null ? "" : cpfPaciente.trim();
     // Fecha o bloco de código atual.

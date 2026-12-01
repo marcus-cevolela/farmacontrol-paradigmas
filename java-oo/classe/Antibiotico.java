@@ -35,8 +35,10 @@ public class Antibiotico extends Medicamento {
     @Override
     // Aplica a regra de receita própria da categoria.
     public boolean validarVenda(Scanner entrada) {
+        // Exibe uma mensagem ou resultado no console.
+        System.out.println(" ATENCAO: Este medicamento exige receita medica.");
         // Lê o CRM com o método herdado de Medicamento; antibiótico não exige CPF.
-        Receita receita = new Receita(lerCampo(entrada, "CRM do medico (somente numeros, ex: 123456 ou 52624926): "), "");
+        Receita receita = new Receita(lerCampo(entrada, "Digite o CRM do medico (somente numeros, ex: 123456 ou 52624926): "));
         // Verifica se o CRM está em um formato aceito.
         if (!receita.crmValido()) {
             // Exibe uma mensagem ou resultado no console.
