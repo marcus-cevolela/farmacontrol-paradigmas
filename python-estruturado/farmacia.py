@@ -15,6 +15,27 @@ estoque = [
     {"codigo": 3, "nome": "Clonazepam", "categoria": 3, "preco": 15.00, "quantidade": 2},
 ]
 
+# pede um número inteiro e repete a pergunta até o usuário digitar um valor válido
+def ler_inteiro(mensagem):
+    while True:
+        # tenta converter o texto digitado para inteiro
+        try:
+            return int(input(mensagem))
+        # se não for um inteiro, avisa e pergunta de novo
+        except ValueError:
+            print("Valor inválido. Digite um número inteiro.")
+
+# pede um número decimal e repete até o valor ser válido
+def ler_decimal(mensagem):
+    while True:
+        # troca a vírgula por ponto e tenta converter para decimal
+        try:
+            texto = input(mensagem).replace(",", ".")
+            return float(texto)
+        # se não for um número, avisa e pergunta de novo
+        except ValueError:
+            print("Valor inválido. Digite um número (ex: 15.50).")
+
 # busca a categoria pelo codigo e retorna o dicionario dela
 def buscar_categoria(codigo):
     for categoria in CATEGORIAS:
@@ -38,10 +59,93 @@ def exibir_medicamento(medicamento):
     if medicamento["quantidade"] < cat["quantidade_minima"]:
         print(" ⚠ ATENÇÃO: Estoque abaixo do mínimo!")
 
+# valida o formato do CRM (somente dígitos) e retorna True se for válido
+def validar_crm(crm):
+    # o CRM precisa ter só dígitos
+    if not crm.isdigit():
+        return False
+
+    # formato geral de 4 a 6 dígitos
+    if len(crm) >= 4 and len(crm) <= 6:
+        return True
+
+    # formato do RJ 8 dígitos começando com 52
+    if len(crm) == 8 and crm.startswith("52"):
+        return True
+
+    # qualquer outro formato é inválido
+    return False
+
+# pede o CRM se a categoria exigir receita e retorna True se a venda pode seguir
+def pedir_receita(categoria):
+    if categoria["exige_receita"]:
+        print(" ⚠ Este medicamento exige receita médica.")
+        crm = input("Digite o CRM do médico (somente números, ex: 123456 ou 52624926): ").strip()
+
+        # valida o formato do CRM
+        if not validar_crm(crm):
+            print("CRM inválido.")
+            return False
+    return True
+
+# valida o CPF, confere o formato, recusa sequências repetidas e calcula os dois dígitos verificadores. retorna True se o CPF for válido
+def validar_cpf(cpf):
+    # o CPF precisa ter exatamente 11 números
+    if not cpf.isdigit() or len(cpf) != 11:
+        return False
+
+    # recusa sequências com todos os dígitos iguais
+    if cpf == cpf[0] * 11:
+        return False
+
+    # primeiro digito verificador
+    soma = 0
+    for i in range(9):
+        soma += int(cpf[i]) * (10 - i)
+
+    resto = soma % 11
+    if resto < 2:
+        digito1 = 0
+    else:
+        digito1 = 11 - resto
+
+    # compara o dígito calculado com o 10º dígito do CPF
+    if digito1 != int(cpf[9]):
+        return False
+
+    # segundo digito verificador
+    soma = 0
+    for i in range(10):
+        soma += int(cpf[i]) * (11 - i)
+
+    resto = soma % 11
+    if resto < 2:
+        digito2 = 0
+    else:
+        digito2 = 11 - resto
+
+    if digito2 != int(cpf[10]):
+        return False
+
+    return True
+
+# pede o CPF do paciente se a categoria exigir e retorna True se a venda pode seguir
+def pedir_cpf(categoria):
+    if categoria["exige_cpf"]:
+        print(" ⚠ Este medicamento exige CPF do paciente.")
+        cpf = input("Digite o CPF do paciente (somente números): ").strip()
+
+        # valida o formato e os dígitos verificadores do CPF
+        if not validar_cpf(cpf):
+            print("CPF inválido.")
+            return False
+    return True
+
+# FUNCOES DO MENU
 # cadastra um novo medicamento no estoque
 def cadastrar():
     # verifica se o código já existe
-    codigo = int(input("Digite o código do medicamento: "))
+    codigo = ler_inteiro("Digite o código do medicamento: ")
     if buscar_por_codigo(codigo) is not None:
         print("Código já cadastrado.")
         return
@@ -57,19 +161,19 @@ def cadastrar():
     for categoria in CATEGORIAS:
         print(f"{categoria['codigo']} - {categoria['nome']}")
     
-    categoria_codigo = int(input("Digite o código da categoria: "))
+    categoria_codigo = ler_inteiro("Digite o código da categoria: ")
     if buscar_categoria(categoria_codigo) is None:
         print("Categoria inválida.")
         return
 
     # verifica se o preço é válido
-    preco = float(input("Digite o preço do medicamento: "))
+    preco = ler_decimal("Digite o preço do medicamento: ")
     if preco <= 0.0:
         print("Preço inválido.")
         return
 
     # verifica se a quantidade é válida
-    quantidade = int(input("Digite a quantidade em estoque: "))
+    quantidade = ler_inteiro("Digite a quantidade em estoque: ")
     if quantidade < 0:
         print("Quantidade inválida.")
         return
@@ -99,7 +203,7 @@ def listar():
 
 # busca um medicamento pelo código e exibe seus dados
 def buscar():
-    codigo = int(input("Digite o código do medicamento: "))
+    codigo = ler_inteiro("Digite o código do medicamento: ")
     medicamento = buscar_por_codigo(codigo)
 
     if medicamento is None:
@@ -107,16 +211,53 @@ def buscar():
     else:
         exibir_medicamento(medicamento)
 
-# repõe unidades no estoque de um medicamento escolhido pelo código
-def repor():
-    codigo = int(input("Digite o código do medicamento: "))
+# vende um medicamento, validando estoque, receita e CPF conforme a categoria
+def vender():
+    # busca o medicamento pelo código
+    codigo = ler_inteiro("Digite o código do medicamento: ")
     medicamento = buscar_por_codigo(codigo)
 
     if medicamento is None:
         print("Medicamento não encontrado.")
         return
 
-    quantidade = int(input("Digite a quantidade a repor: "))
+    categoria = buscar_categoria(medicamento["categoria"])
+
+    # verifica se a quantidade é válida e se há estoque suficiente
+    quantidade = ler_inteiro("Digite a quantidade a vender: ")
+    
+    if quantidade <= 0:
+        print("Quantidade inválida.")
+        return
+    
+    if quantidade > medicamento["quantidade"]:
+        print("Quantidade insuficiente em estoque.")
+        return
+
+    # pede receita e CPF conforme a categoria e bloqueia se faltar algum
+    if not pedir_receita(categoria) or not pedir_cpf(categoria):
+        print("Venda bloqueada: receita obrigatória.")
+        return
+
+    # avisa que a receita fica retida
+    if categoria["exige_receita"]:
+        print("Receita retida na farmácia.")
+
+    # dá baixa no estoque e mostra o total da venda
+    medicamento["quantidade"] -= quantidade
+    total = quantidade * medicamento["preco"]
+    print(f"Venda realizada. Total: R$ {total:.2f}. Estoque atual: {medicamento['quantidade']}")
+
+# repõe unidades no estoque de um medicamento escolhido pelo código
+def repor():
+    codigo = ler_inteiro("Digite o código do medicamento: ")
+    medicamento = buscar_por_codigo(codigo)
+
+    if medicamento is None:
+        print("Medicamento não encontrado.")
+        return
+
+    quantidade = ler_inteiro("Digite a quantidade a repor: ")
 
     if quantidade <= 0:
         print("Quantidade inválida.")
@@ -141,7 +282,7 @@ while opcao != 0:
 [0] Sair
         """)
 
-    opcao = int(input("Escolha uma opção: "))
+    opcao = ler_inteiro("Escolha uma opção: ")
 
     match opcao:
         case 1:
@@ -151,7 +292,9 @@ while opcao != 0:
         case 3:
             buscar()
         case 4:
-            print("Vender medicamento")
+            print("Escolha o medicamento a vender:")
+            listar()
+            vender()
         case 5:
             repor()
         case 0:
