@@ -8,7 +8,7 @@ import java.util.Scanner;
 // Declara a classe que reúne dados e comportamentos relacionados. extends indica que esta classe herda de outra.
 public class Antibiotico extends Medicamento {
     /**
-     * Cria um antibiotico, categoria que exige nome do medico e CRM.
+     * Cria um antibiotico, categoria que exige receita com CRM valido.
      * @param codigo uso de código único para identificar o medicamento
      * @param nome nome do medicamento
      * @param preco preco unitario
@@ -26,35 +26,29 @@ public class Antibiotico extends Medicamento {
     @Override public int getEstoqueMinimo() { return 5; }
 
     /**
-     * Solicita e valida os dados obrigatorios da receita de antibiotico.
-     * @param entrada leitor usado para capturar medico e CRM
-     * @return true se medico e CRM foram informados
+     * Solicita o CRM da receita de antibiotico e valida o formato.
+     * @param entrada leitor usado para capturar o CRM
+     * @return true se o CRM for valido; false quando a venda deve ser bloqueada
      */
     // POLIMORFISMO: fornece a regra de venda propria de antibioticos.
     // Indica que o método seguinte substitui uma implementação herdada.
     @Override
     // Aplica a regra de receita própria da categoria.
     public boolean validarVenda(Scanner entrada) {
-        Receita receita = new Receita(lerCampo(entrada, "Nome do medico: "),
-                lerCampo(entrada, "CRM: "), "");
-        if (!receita.temMedico()) {
+        // Lê o CRM com o método herdado de Medicamento; antibiótico não exige CPF.
+        Receita receita = new Receita(lerCampo(entrada, "CRM do medico (somente numeros, ex: 123456 ou 52624926): "), "");
+        // Verifica se o CRM está em um formato aceito.
+        if (!receita.crmValido()) {
+            // Exibe uma mensagem ou resultado no console.
+            System.out.println("CRM invalido.");
+            // Exibe uma mensagem ou resultado no console.
             System.out.println("Venda bloqueada: receita obrigatoria.");
+            // Devolve o resultado e encerra a execução deste método.
             return false;
         }
         // Exibe uma mensagem ou resultado no console.
-        System.out.println("Receita conferida e retida.");
+        System.out.println("Receita retida na farmacia.");
+        // Devolve o resultado e encerra a execução deste método.
         return true;
-    }
-
-    /**
-     * Le um campo textual da receita.
-     * @param entrada leitor de teclado compartilhado com o menu
-     * @param mensagem instrucao exibida para o campo
-     * @return texto digitado sem espacos nas extremidades
-     */
-    // Solicita e lê um campo de texto da receita.
-    private String lerCampo(Scanner entrada, String mensagem) {
-        System.out.print(mensagem);
-        return entrada.nextLine().trim();
     }
 }

@@ -105,9 +105,9 @@ public class Farmacia {
         // Guarda a quantidade disponível no estoque.
         int quantidade = lerInteiro(entrada, "Quantidade inicial: ");
         // Verifica uma condição antes de executar o bloco seguinte.
-        if (codigo <= 0 || nome.isBlank() || !Double.isFinite(preco) || preco < 0 || quantidade < 0) {
+        if (codigo <= 0 || nome.isBlank() || !Double.isFinite(preco) || preco <= 0 || quantidade < 0) {
             // Exibe uma mensagem ou resultado no console.
-            System.out.println("Dados invalidos. Codigo deve ser positivo; nome obrigatorio; preco e quantidade nao podem ser negativos.");
+            System.out.println("Dados invalidos. Codigo deve ser positivo; nome obrigatorio; preco deve ser maior que zero; quantidade nao pode ser negativa.");
             // Encerra este método sem devolver um valor.
             return;
         // Fecha o bloco de código atual.

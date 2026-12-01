@@ -11,7 +11,7 @@ public class Controlado extends Medicamento {
      * Cria um medicamento controlado, categoria que exige dados completos da receita.
      * @param codigo identificador unico e positivo
      * @param nome nome do medicamento
-     * @param preco preco unitario, nao negativo
+     * @param preco preco unitario, maior que zero
      * @param quantidade unidades disponiveis no estoque
      */
     // Declara o construtor, que recebe os dados necessários para criar e inicializar o objeto.
@@ -27,9 +27,9 @@ public class Controlado extends Medicamento {
     @Override public int getEstoqueMinimo() { return 3; }
 
     /**
-     * Solicita e valida medico, CRM e CPF do paciente.
+     * Solicita e valida o CRM e, se ele for valido, o CPF do paciente.
      * @param entrada leitor usado para capturar os dados da receita
-     * @return true se medico, CRM e CPF foram informados
+     * @return true se CRM e CPF forem validos; false quando a venda deve ser bloqueada
      */
     // POLIMORFISMO: implementa a validacao especifica de controlados;
     // a Farmacia chama este metodo sem precisar conhecer a classe concreta.
@@ -37,12 +37,24 @@ public class Controlado extends Medicamento {
     @Override
     // Aplica a regra de receita própria da categoria.
     public boolean validarVenda(Scanner entrada) {
-        // Objeto com os dados usados para conferir a receita.
-        Receita receita = new Receita(lerCampo(entrada, "Nome do medico: "),
-                // Lê outro dado da receita, neste caso o CRM ou o CPF.
-                lerCampo(entrada, "CRM: "), lerCampo(entrada, "CPF do paciente: "));
-        // Verifica uma condição antes de executar o bloco seguinte.
-        if (!receita.temMedico() || !receita.temCpf()) {
+        // Lê o CRM primeiro, com o método herdado de Medicamento.
+        String crm = lerCampo(entrada, "CRM do medico (somente numeros, ex: 123456 ou 52624926): ");
+        // Verifica o CRM antes de pedir o CPF; se for inválido, o CPF nem é solicitado.
+        if (!new Receita(crm, "").crmValido()) {
+            // Exibe uma mensagem ou resultado no console.
+            System.out.println("CRM invalido.");
+            // Exibe uma mensagem ou resultado no console.
+            System.out.println("Venda bloqueada: receita obrigatoria.");
+            // Devolve o resultado e encerra a execução deste método.
+            return false;
+        // Fecha o bloco de código atual.
+        }
+        // Com o CRM válido, lê o CPF e monta a receita completa.
+        Receita receita = new Receita(crm, lerCampo(entrada, "CPF do paciente (somente numeros): "));
+        // Verifica o formato e os dígitos verificadores do CPF.
+        if (!receita.cpfValido()) {
+            // Exibe uma mensagem ou resultado no console.
+            System.out.println("CPF invalido.");
             // Exibe uma mensagem ou resultado no console.
             System.out.println("Venda bloqueada: receita obrigatoria.");
             // Devolve o resultado e encerra a execução deste método.
@@ -50,24 +62,9 @@ public class Controlado extends Medicamento {
         // Fecha o bloco de código atual.
         }
         // Exibe uma mensagem ou resultado no console.
-        System.out.println("Receita conferida e retida.");
+        System.out.println("Receita retida na farmacia.");
         // Devolve o resultado e encerra a execução deste método.
         return true;
-    // Fecha o bloco de código atual.
-    }
-
-    /**
-     * Le um campo textual da receita.
-     * @param entrada leitor de teclado compartilhado com o menu
-     * @param mensagem instrucao exibida para o campo
-     * @return texto digitado sem espacos nas extremidades
-     */
-    // Solicita e lê um campo de texto da receita.
-    private String lerCampo(Scanner entrada, String mensagem) {
-        // Exibe uma mensagem ou resultado no console.
-        System.out.print(mensagem);
-        // Devolve o resultado e encerra a execução deste método.
-        return entrada.nextLine().trim();
     // Fecha o bloco de código atual.
     }
 // Fecha o bloco de código atual.

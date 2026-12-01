@@ -20,7 +20,7 @@ public abstract class Medicamento {
      * Cria um medicamento validando seus dados iniciais.
      * @param codigo identificador unico e positivo do medicamento
      * @param nome nome apresentado nas operacoes do estoque
-     * @param preco preco unitario, finito e nao negativo
+     * @param preco preco unitario, finito e maior que zero
      * @param quantidade unidades disponiveis no inicio, nao negativa
      */
     // Declara o construtor, que recebe os dados necessários para criar e inicializar o objeto.
@@ -30,7 +30,7 @@ public abstract class Medicamento {
         // Verifica uma condição antes de executar o bloco seguinte.
         if (nome == null || nome.isBlank()) throw new IllegalArgumentException("O nome e obrigatorio.");
         // Verifica uma condição antes de executar o bloco seguinte.
-        if (!Double.isFinite(preco) || preco < 0) throw new IllegalArgumentException("O preco deve ser finito e nao pode ser negativo.");
+        if (!Double.isFinite(preco) || preco <= 0) throw new IllegalArgumentException("O preco deve ser finito e maior que zero.");
         // Verifica uma condição antes de executar o bloco seguinte.
         if (quantidade < 0) throw new IllegalArgumentException("A quantidade nao pode ser negativa.");
         // Armazena o valor recebido no atributo deste objeto.
@@ -66,6 +66,23 @@ public abstract class Medicamento {
      */
     // Aplica a regra de receita própria da categoria.
     public abstract boolean validarVenda(java.util.Scanner entrada);
+
+    /**
+     * Le um campo textual da receita. Fica na classe-base para ser
+     * reaproveitado por heranca pelas categorias que pedem receita.
+     * @param entrada leitor de teclado compartilhado com o menu
+     * @param mensagem instrucao exibida para o campo
+     * @return texto digitado sem espacos nas extremidades
+     */
+    // HERANCA: metodo protected, visivel apenas para as subclasses.
+    // Solicita e lê um campo de texto da receita.
+    protected String lerCampo(java.util.Scanner entrada, String mensagem) {
+        // Exibe uma mensagem ou resultado no console.
+        System.out.print(mensagem);
+        // Devolve o resultado e encerra a execução deste método.
+        return entrada.nextLine().trim();
+    // Fecha o bloco de código atual.
+    }
 
     /**
      * Retira unidades do estoque quando ha quantidade suficiente.

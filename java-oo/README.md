@@ -31,9 +31,11 @@ No menu principal, escolha `0` para sair. Nos submenus de busca e categoria, esc
 ## Regras implementadas
 
 - Venda livre: libera sem receita; alerta abaixo de 10 unidades.
-- Antibiotico: exige medico e CRM; receita e retida; alerta abaixo de 5 unidades.
-- Controlado: exige medico, CRM e CPF do paciente; receita e retida; alerta abaixo de 3 unidades.
-- Preco e quantidade nao podem ser negativos; a venda precisa ter quantidade positiva e nao pode exceder o estoque.
+- Antibiotico: exige CRM valido; receita e retida; alerta abaixo de 5 unidades.
+- Controlado: exige CRM valido e CPF valido do paciente (o CPF so e pedido se o CRM for valido); receita e retida; alerta abaixo de 3 unidades.
+- CRM (somente numeros): de 4 a 6 digitos (formato geral) ou exatamente 8 digitos comecando com `52` (formato do RJ: prefixo 52 + 5 digitos do numero + 1 digito verificador). Apenas o formato e validado; o digito verificador do CRM nao e conferido.
+- CPF (somente numeros): exatamente 11 digitos, sem sequencias repetidas (ex: `11111111111`) e com os dois digitos verificadores corretos.
+- Preco deve ser maior que zero; quantidade nao pode ser negativa; a venda precisa ter quantidade positiva e nao pode exceder o estoque.
 
 ## Verificacao
 
