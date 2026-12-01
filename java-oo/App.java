@@ -31,7 +31,12 @@ public class App {
             opcao = lerInteiro(entrada, "Escolha uma opcao: ");
             // Seleciona uma ação conforme o valor recebido.
             switch (opcao) {
-                case 1 -> farmacia.cadastrar(entrada);
+                // Mostra o estoque antes do cadastro para o usuário ver os códigos já usados.
+                case 1 -> {
+                    System.out.println("Medicamentos ja cadastrados:");
+                    farmacia.listar();
+                    farmacia.cadastrar(entrada);
+                }
                 case 2 -> farmacia.listar();
                 case 3 -> farmacia.buscar(entrada);
                 // Mostra o estoque antes da venda para o usuário escolher o código.
@@ -40,7 +45,12 @@ public class App {
                     farmacia.listar();
                     farmacia.vender(entrada);
                 }
-                case 5 -> farmacia.repor(entrada);
+                // Mostra o estoque antes da reposição para o usuário escolher o código.
+                case 5 -> {
+                    System.out.println("Escolha o medicamento a repor:");
+                    farmacia.listar();
+                    farmacia.repor(entrada);
+                }
                 case 0 -> System.out.println("Saindo...");
                 default -> System.out.println("Opcao invalida");
             }

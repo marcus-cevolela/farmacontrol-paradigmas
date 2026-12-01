@@ -314,6 +314,8 @@ while opcao != 0:
 
     match opcao:
         case 1:
+            print("Medicamentos já cadastrados:")
+            listar()
             cadastrar()
         case 2:
             listar()
@@ -324,6 +326,8 @@ while opcao != 0:
             listar()
             vender()
         case 5:
+            print("Escolha o medicamento a repor:")
+            listar()
             repor()
         case 0:
             print("Saindo...")
