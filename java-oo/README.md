@@ -1,6 +1,6 @@
 # Sistema de Estoque para Farmacia - Java/POO
 
-Implementacao orientada a objetos da proposta da disciplina. Cada medicamento e um objeto; as classes `VendaLivre`, `Antibiotico` e `Controlado` herdam de `Medicamento` e implementam suas regras de validacao da venda. Os parametros dos metodos e construtores estao explicados em comentarios Javadoc no codigo.
+Implementacao orientada a objetos da proposta da disciplina. Cada medicamento e um objeto; as classes `VendaLivre`, `Antibiotico` e `Controlado` herdam de `Medicamento` e implementam suas regras de validacao da venda.
 
 ## Estrutura
 

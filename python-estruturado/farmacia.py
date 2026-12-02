@@ -51,7 +51,7 @@ def buscar_por_codigo(codigo):
             return medicamento
     return None
 
-# busca o medicamento pelo nome (ignorando maiúsculas/minúsculas e espaços nas pontas) e retorna o dicionario dele
+# busca o medicamento pelo nome e retorna o dicionario dele
 def buscar_por_nome(nome):
     for medicamento in estoque:
         if medicamento["nome"].strip().lower() == nome.strip().lower():
@@ -67,7 +67,7 @@ def exibir_medicamento(medicamento):
     if medicamento["quantidade"] < cat["quantidade_minima"]:
         print(" ⚠ ATENÇÃO: Estoque abaixo do mínimo!")
 
-# valida o formato do CRM (somente dígitos) e retorna True se for válido
+# valida o formato do CRM  e retorna True se for válido
 def validar_crm(crm):
     # o CRM precisa ter só dígitos
     if not crm.isdigit():
